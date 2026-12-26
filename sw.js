@@ -1,5 +1,5 @@
 // Offline cache + the isolation headers that multi-threaded speech recognition needs.
-const VERSION = "wird-3";
+const VERSION = "wird-4";
 const SHELL = ["./", "index.html", "app.css", "app.js", "services.js", "pipeline.js", "ctc.js", "audio.js", "pcm-worklet.js",
   "engine-worker.js", "quran-worker.js", "manifest.webmanifest", "vocab.json", "quran.json", "pylib.zip",
   "HafsSmart_08.ttf", "icon-192.png", "icon-512.png"];

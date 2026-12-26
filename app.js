@@ -173,11 +173,12 @@ function drawSession() {
   view.innerHTML = `<div class="row between"><button class="plain" id="back">رجوع</button><span class="soft">${title(session.wird)}</span></div>
   <div class="quran" id="mushaf">${wordsHTML()}</div><div class="pad"></div>
   <div class="dock"><div><div id="msg" class="soft" aria-live="polite">اضغط «اقرأ» وابدأ التلاوة. قف وأكمل كما تحب.</div><div class="meter"><i id="lvl"></i></div>
-  <div class="row"><button class="main grow" id="mic">اقرأ</button>${session.mode === "hide" ? `<button id="hint">تلميح</button>` : ""}<button id="end">النتيجة</button></div></div></div>`;
+  <button class="main wide" id="mic">اقرأ</button>
+  <div class="row" style="margin-top:10px"><button class="grow" id="redo" hidden>إعادة</button>${session.mode === "hide" ? `<button class="grow" id="hint">تلميح</button>` : ""}<button class="grow" id="end">النتيجة</button></div></div></div>`;
   $("#back").onclick = async () => { await stopMic(); home(); };
   $("#mic").onclick = () => (session.rec ? stopMic() : startMic());
   if ($("#hint")) $("#hint").onclick = () => { session.hints.add(session.ptr); paint(); scrollTo(session.ptr); };
-  $("#end").onclick = finish;
+  $("#end").onclick = finish; $("#redo").onclick = redo;
   $("#mushaf").onclick = (e) => { const b = e.target.closest(".w"); if (b) wordSheet(+b.dataset.i); };
   paint();
 }
@@ -191,8 +192,18 @@ function state(i) {
   if (i < s.ptr && i >= s.first) return "skip";
   return s.finished ? "todo" : s.mode === "hide" && !s.hints.has(i) ? "hid" : "";
 }
+// Start the same wird again from this screen. An unfinished reading is only dropped after asking.
+async function redo() {
+  const s = session;
+  if (s.ptr < s.words.length && !confirm("تبدأ الورد من أوله؟ سيُمسح تصحيح ما قرأته الآن.")) return;
+  $("#redo").disabled = $("#end").disabled = $("#mic").disabled = true;
+  await stopMic();
+  if (s !== session) return;
+  await startSession(); scroll(0, 0);
+}
 const errorsAt = (i) => (session.errs.get(i) || []).filter((e) => !e.dismissed && (db.review || e.level === "sure"));
 function paint() {
+  const again = view.querySelector(".dock #redo"); if (again) again.hidden = !session.done.size;
   view.querySelectorAll(".w").forEach((b) => { const i = +b.dataset.i, c = state(i); b.className = "w " + c; const live = ["sure", "review", "skip"].includes(c); b.tabIndex = live ? 0 : -1; c === "hid" ? b.setAttribute("aria-label", "كلمة مخفية") : b.removeAttribute("aria-label"); });
 }
 function scrollTo(i) {
@@ -222,7 +233,7 @@ function take(s, r, pcm) {
   if (s !== session) return;
   paint(); scrollTo(Math.min(r.end + 1, s.words.length - 1));
   if (r.unclear) say("جزء من المقطع الأخير غير واضح. اقترب من الميكروفون وأعده.");
-  else say(s.ptr >= s.words.length ? "أتممت الورد. اضغط «النتيجة»." : r.errors.length ? "ظهرت مواضع للمراجعة." : "أكمل، أسمعك.");
+  else say(s.ptr >= s.words.length ? "أتممت الورد. اضغط «النتيجة» أو «إعادة»." : r.errors.length ? "ظهرت مواضع للمراجعة." : "أكمل، أسمعك.");
   if (s.ptr >= s.words.length && s.rec) stopMic();
 }
 let lock = null;
