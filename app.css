@@ -1,4 +1,4 @@
-@font-face{font-family:Hafs;src:url(fonts/HafsSmart_08.ttf);font-display:swap}
+@font-face{font-family:Hafs;src:url(HafsSmart_08.ttf);font-display:swap}
 :root{color-scheme:light dark;--bg:#f4f6f5;--card:#fff;--ink:#17272a;--soft:#556769;--line:#d8e0de;--main:#0d5a63;--on:#fff;--tint:#e1eeee;--bad:#b0231c;--badbg:#fbe6e3;--see:#855a00;--seebg:#fbf0d6;--hide:#cbd6d4}
 @media(prefers-color-scheme:dark){:root{--bg:#101819;--card:#182325;--ink:#e6eeec;--soft:#9db0b0;--line:#2b3a3c;--main:#7cc7cd;--on:#0b2226;--tint:#1d3236;--bad:#ff9d94;--badbg:#46211e;--see:#f0c46a;--seebg:#3d3014;--hide:#33464a}}
 *{box-sizing:border-box}[hidden]{display:none!important}

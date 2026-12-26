@@ -1,8 +1,8 @@
 // Offline cache + the isolation headers that multi-threaded speech recognition needs.
-const VERSION = "wird-2";
+const VERSION = "wird-3";
 const SHELL = ["./", "index.html", "app.css", "app.js", "services.js", "pipeline.js", "ctc.js", "audio.js", "pcm-worklet.js",
-  "engine-worker.js", "quran-worker.js", "manifest.webmanifest", "data/vocab.json", "data/quran.json", "data/pylib.zip",
-  "fonts/HafsSmart_08.ttf", "icons/icon-192.png", "icons/icon-512.png"];
+  "engine-worker.js", "quran-worker.js", "manifest.webmanifest", "vocab.json", "quran.json", "pylib.zip",
+  "HafsSmart_08.ttf", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
   for (const k of await caches.keys()) if ((/^wird-\d+$/.test(k) && k !== VERSION) || k === "wird-model-v1") await caches.delete(k);

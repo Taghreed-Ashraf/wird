@@ -6,7 +6,7 @@ async function init() {
   py = await loadPyodide({ indexURL: PY });
   await py.loadPackage("pydantic");
   const get = async (u, t) => { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); return r[t](); };
-  const [zip, quran] = await Promise.all([get("data/pylib.zip", "arrayBuffer"), get("data/quran.json", "text")]);
+  const [zip, quran] = await Promise.all([get("pylib.zip", "arrayBuffer"), get("quran.json", "text")]);
   py.unpackArchive(zip, "zip", { extractDir: "/lib/wird" });
   py.runPython("import sys; sys.path.insert(0, '/lib/wird')");
   B = py.pyimport("bridge");

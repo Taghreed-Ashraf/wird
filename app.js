@@ -24,7 +24,7 @@ const load = { model: 0, stage: "", error: "" };
 
 // ------------------------------------------------------------ startup
 async function boot() {
-  Q = await (await fetch("data/quran.json")).json();
+  Q = await (await fetch("quran.json")).json();
   if (!db.accepted) return welcome();
   home(); prepare();
 }
@@ -39,7 +39,7 @@ function prepare() {
     drawLoad();
   });
   ready = (async () => {
-    const vocab = (await (await fetch("data/vocab.json")).json()).phonemes;
+    const vocab = (await (await fetch("vocab.json")).json()).phonemes;
     const [info] = await Promise.all([engine.init(MODEL_BASE), quran.init()]);
     checker = new Checker(vocab, quran); load.stage = "ready"; load.threads = info.threads;
     navigator.storage?.persist?.().catch(() => {});

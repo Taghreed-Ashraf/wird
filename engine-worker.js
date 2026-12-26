@@ -2,7 +2,7 @@
 // web demo by obadx (QML 1.0, see LICENSE-QML.txt). Changes: runs in a worker,
 // keeps per-frame probabilities, one recognizer per breath/pause segment.
 const CORE_URL = "https://cdn.jsdelivr.net/npm/@litertjs/core@2.6.0/+esm";
-const WASM_URL = new URL("./vendor/litert/", self.location.href).href;
+const WASM_URL = new URL("./", self.location.href).href;
 const PROC = "fastconformer_streaming_processor_f32.tflite";
 const ASR = "fastconformer_streaming_int8.tflite";
 const SIZES = { [PROC]: 1187284, [ASR]: 120192384 };
